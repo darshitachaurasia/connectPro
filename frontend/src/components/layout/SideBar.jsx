@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { createElement, useState } from "react";
 import { Avatar, Button, Drawer } from "antd";
 import {
   AppstoreOutlined,
@@ -71,7 +71,7 @@ function SideBar() {
   const groups = [
     { title: "Explore", links: publicLinks },
     { title: "Grow your career", links: discoveryLinks },
-    { title: user ? "Your workspace" : "Your account", links: accountLinks },
+    { title: user ? "Your workspace" : "Your account", links: user ? [{ name: "OA Prep", path: "/oa-prep", icon: CalendarOutlined }, ...accountLinks] : accountLinks },
   ];
 
   const initials = user?.fullname
@@ -172,7 +172,7 @@ function SideBar() {
                               : "bg-slate-100 text-slate-500 group-hover:bg-white group-hover:text-blue-600"
                           }`}
                         >
-                          <Icon />
+                          {createElement(Icon)}
                         </span>
                         <span className="flex-1">{name}</span>
                         {active && <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />}

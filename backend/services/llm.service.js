@@ -1,21 +1,30 @@
 import { ChatOpenAI } from "@langchain/openai";
 import dotenv from 'dotenv';
 dotenv.config();
-const apiKey = process.env.NVIDIA_API_KEY || process.env.LLM_API_KEY;
+function nemotron(temperature, timeout, modelKwargs) {
+  const apiKey = process.env.NVIDIA_API_KEY || process.env.LLM_API_KEY;
+  if (!apiKey) throw new Error("NVIDIA_API_KEY or LLM_API_KEY is missing in .env");
 
-if (!apiKey) {
-  throw new Error("NVIDIA_API_KEY or LLM_API_KEY is missing in .env");
+  return new ChatOpenAI({
+    apiKey,
+    modelName: "nvidia/nemotron-3.5-lightning-30b-a3b",
+    temperature,
+    maxTokens: 1024,
+    timeout,
+    modelKwargs,
+    maxRetries: timeout ? 0 : undefined,
+    configuration: { baseURL: "https://integrate.api.nvidia.com/v1" },
+  });
 }
 
-const model = new ChatOpenAI({
-  apiKey,
-  modelName: "nvidia/nemotron-3.5-lightning-30b-a3b",
-  temperature: 0.7,
-  maxTokens: 1024,
-  configuration: {
-    baseURL: "https://integrate.api.nvidia.com/v1",
-  },
-});
+export async function invokeNemotron(system, content) {
+  const response = await nemotron(0.1, 10000, { chat_template_kwargs: { enable_thinking: false } }).invoke([
+    { role: "system", content: system },
+    { role: "user", content },
+  ]);
+  if (typeof response.content !== "string") throw new Error("Expected text from Nemotron");
+  return response.content;
+}
 
 export const generateCareerSuggestions = async (skills) => {
   const prompt = `
@@ -29,7 +38,7 @@ Rules:
 `;
 
   try {
-    const response = await model.invoke(prompt);
+    const response = await nemotron(0.7).invoke(prompt);
 
     return response.content?.trim() || "No response generated.";
   } catch (error) {

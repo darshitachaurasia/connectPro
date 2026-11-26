@@ -16,6 +16,7 @@ import userRouter from "./routes/user.route.js";
 import mentorRouter from "./routes/mentor.route.js";
 import serviceRouter from "./routes/service.route.js";
 import bookingRouter from "./routes/booking.routes.js";
+import oaPrepRouter from "./routes/oaPrep.route.js";
 import paymentRouter from "./routes/payment.route.js";
 import ApiError from "./utils/http/ApiError.js";
 import asyncHandler from "./utils/http/asyncHandler.js";
@@ -58,6 +59,7 @@ app.use(
    GLOBAL MIDDLEWARE
 ========================= */
 
+app.use("/api/oa-prep", express.json({ limit: "48kb" }));
 app.use(express.json({ limit: "16kb" }));
 app.use(cookieParser());
 
@@ -79,6 +81,7 @@ app.use("/api/mentor", mentorRouter);
 app.use("/api/service", serviceRouter);
 app.use("/api/bookings", bookingRouter);
 app.use("/api/payment", paymentRouter);
+app.use("/api/oa-prep", oaPrepRouter);
 
 /* =========================
    AI CAREER ROUTES

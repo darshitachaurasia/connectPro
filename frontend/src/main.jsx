@@ -36,6 +36,7 @@ import EmailSender from "./pages/user/account/EmailSender.jsx";
 import MentorServices from "./pages/mentor/MentorServices.jsx";
 import MentorBookings from "./pages/mentor/MentorBookings.jsx";
 import MentorsPage from "./pages/user/mentorship/MentorsList.jsx";
+import OaPrep from "./pages/user/career/OaPrep.jsx";
 import CareerTestBanner from "./pages/user/career/CareerTestBanner.jsx";
 import CareerChat from "./pages/user/career/AIChat.jsx";
 import CareerCounsellingQuiz from "./pages/user/career/CareerQuiz.jsx";
@@ -61,6 +62,7 @@ const router = createBrowserRouter([
             { path: "/service", element: <ServicesPage /> },
 
             // User Auth Routes
+            { path: "/oa-prep", element: <OaPrep /> },
             {
                 path: "/user-login",
                 element: <UserDashboard />,

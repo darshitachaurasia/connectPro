@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import { BASE_URL } from "../../../const/env.const.js";
 
 const CareerPathAI = () => {
@@ -31,8 +32,12 @@ const CareerPathAI = () => {
   return (
     <section className="bg-blue-50 py-12 px-32 rounded-lg max-w-full mx-auto shadow-md">
       <h2 className="text-3xl font-bold text-center text-blue-700 mb-6">
-        AI-Based Career Path Suggestions
+        Career Domain Finder
       </h2>
+      <p className="mb-6 text-center text-gray-600">
+        Enter your skills and interests to discover career domains and roles
+        that may suit you.
+      </p>
 
       {/* Input */}
       <div className="flex flex-col md:flex-row gap-4 justify-center">
@@ -66,6 +71,24 @@ const CareerPathAI = () => {
               <p className="text-gray-600">{item.reason}</p>
             </div>
           ))}
+        </div>
+      )}
+      {suggestions.length > 0 && (
+        <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-lg border border-blue-200 bg-white p-5 sm:flex-row sm:items-center">
+          <div>
+            <h3 className="text-lg font-semibold text-blue-800">
+              Next step: talk with a career counsellor
+            </h3>
+            <p className="mt-1 text-gray-600">
+              Get guidance on the career paths that match your interests.
+            </p>
+          </div>
+          <Link
+            to="/ai"
+            className="rounded-md bg-blue-700 px-5 py-3 font-semibold text-white transition hover:bg-blue-800"
+          >
+            Continue to career counselling
+          </Link>
         </div>
       )}
     </section>

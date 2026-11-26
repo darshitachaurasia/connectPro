@@ -91,6 +91,24 @@ export default function MentorsPage() {
         </Col>
       </Row>
 
+      <Card className="mb-5 border-blue-100 bg-blue-50">
+        <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+          <div>
+            <Text strong className="!text-lg !text-blue-800">
+              Preparing for an online assessment?
+            </Text>
+            <Paragraph className="!mb-0 !mt-1 !text-slate-600">
+              Build a focused daily study plan with Today’s OA Prep.
+            </Paragraph>
+          </div>
+          <Link to="/oa-prep">
+            <Button type="primary" size="large">
+              Go to Today’s OA Prep <ArrowRightOutlined />
+            </Button>
+          </Link>
+        </div>
+      </Card>
+
       {/* Search + Filters */}
       <Row gutter={[16, 16]} style={{ marginBottom: 16 }}>
         <Col xs={24} md={showFilters ? 24 : 18}>

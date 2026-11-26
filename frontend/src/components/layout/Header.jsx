@@ -6,9 +6,11 @@ import SideBar from "./SideBar";
 
 const navItems = [
   { name: "Home", path: "/" },
-  { name: "Find a mentor", path: "/mentor-page" },
-  { name: "Career quiz", path: "/quiz" },
-  { name: "AI counsellor", path: "/ai" },
+  { name: "Career Quiz", path: "/quiz" },
+  { name: "Career Domain Finder", path: "/path" },
+  { name: "Career Counsellor", path: "/ai" },
+  { name: "Meet Your Mentor", path: "/mentor-page" },
+  { name: "OA Prep", path: "/oa-prep" },
   { name: "Resources", path: "/Learn" },
 ];
 

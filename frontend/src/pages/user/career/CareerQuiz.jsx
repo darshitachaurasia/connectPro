@@ -1,222 +1,347 @@
 import React, { useState } from "react";
 import CareerPathAI from "./AI-Suggestions";
 
-const questions = [
-  // same 15 questions as before
-  {
-    question: "Which subject do you enjoy the most?",
-    options: [
-      { text: "Physics & Math", field: "Engineering" },
-      { text: "Biology & Chemistry", field: "Medical" },
-      { text: "Economics & Business", field: "Commerce" },
-      { text: "History & Literature", field: "Arts" },
-    ],
-  },
-  {
-    question: "What kind of problems do you like solving?",
-    options: [
-      { text: "Technical or mechanical", field: "Engineering" },
-      { text: "Human body and health", field: "Medical" },
-      { text: "Finance & trade", field: "Commerce" },
-      { text: "Social & creative", field: "Arts" },
-    ],
-  },
-  {
-    question: "Which of these careers sounds appealing?",
-    options: [
-      { text: "Software Developer", field: "Engineering" },
-      { text: "Doctor or Nurse", field: "Medical" },
-      { text: "Business Analyst", field: "Commerce" },
-      { text: "Writer or Designer", field: "Arts" },
-    ],
-  },
-  {
-    question: "What's your strength?",
-    options: [
-      { text: "Logical thinking", field: "Engineering" },
-      { text: "Empathy & observation", field: "Medical" },
-      { text: "Management & numbers", field: "Commerce" },
-      { text: "Creativity & expression", field: "Arts" },
-    ],
-  },
-  {
-    question: "Which activity do you prefer?",
-    options: [
-      { text: "Building or coding something", field: "Engineering" },
-      { text: "Helping someone physically or emotionally", field: "Medical" },
-      { text: "Analyzing market trends", field: "Commerce" },
-      { text: "Painting, acting, or writing", field: "Arts" },
-    ],
-  },
-  {
-    question: "Which subject was your strength in school?",
-    options: [
-      { text: "Math", field: "Engineering" },
-      { text: "Biology", field: "Medical" },
-      { text: "Accounts", field: "Commerce" },
-      { text: "English", field: "Arts" },
-    ],
-  },
-  {
-    question: "Which of these best describes you?",
-    options: [
-      { text: "Analytical and detail-oriented", field: "Engineering" },
-      { text: "Compassionate and patient", field: "Medical" },
-      { text: "Goal-oriented and persuasive", field: "Commerce" },
-      { text: "Imaginative and expressive", field: "Arts" },
-    ],
-  },
-  {
-    question: "What would you prefer as a future work environment?",
-    options: [
-      { text: "Tech company or R&D lab", field: "Engineering" },
-      { text: "Hospital or clinic", field: "Medical" },
-      { text: "Corporate office or startup", field: "Commerce" },
-      { text: "Studio or creative agency", field: "Arts" },
-    ],
-  },
-  {
-    question: "Your favorite hobby?",
-    options: [
-      { text: "Solving puzzles or building gadgets", field: "Engineering" },
-      { text: "Volunteering or first-aid learning", field: "Medical" },
-      { text: "Tracking stocks or managing money", field: "Commerce" },
-      { text: "Sketching, journaling, or singing", field: "Arts" },
-    ],
-  },
-  {
-    question: "What excites you the most?",
-    options: [
-      { text: "Innovating or improving systems", field: "Engineering" },
-      { text: "Saving lives and health research", field: "Medical" },
-      { text: "Business growth and marketing", field: "Commerce" },
-      { text: "Storytelling or content creation", field: "Arts" },
-    ],
-  },
-  {
-    question: "Which newspaper section do you read first?",
-    options: [
-      { text: "Science & Tech", field: "Engineering" },
-      { text: "Health & Medicine", field: "Medical" },
-      { text: "Business & Economy", field: "Commerce" },
-      { text: "Culture & Art", field: "Arts" },
-    ],
-  },
-  {
-    question: "What kind of TV shows do you prefer?",
-    options: [
-      { text: "Science fiction or documentaries", field: "Engineering" },
-      { text: "Medical dramas", field: "Medical" },
-      { text: "Business reality shows", field: "Commerce" },
-      { text: "Artistic or historical series", field: "Arts" },
-    ],
-  },
-  {
-    question: "What would you likely enjoy as a group project?",
-    options: [
-      { text: "Building a model or robot", field: "Engineering" },
-      { text: "Health awareness campaign", field: "Medical" },
-      { text: "Business plan for a startup", field: "Commerce" },
-      { text: "Short film or magazine", field: "Arts" },
-    ],
-  },
-  {
-    question: "What do others appreciate about you?",
-    options: [
-      { text: "Problem-solving skills", field: "Engineering" },
-      { text: "Compassion and patience", field: "Medical" },
-      { text: "Persuasiveness and planning", field: "Commerce" },
-      { text: "Creativity and imagination", field: "Arts" },
-    ],
-  },
-  {
-    question: "If you had a weekend to choose an activity, you'd go for:",
-    options: [
-      { text: "Tech event or coding hackathon", field: "Engineering" },
-      { text: "Volunteering in a health camp", field: "Medical" },
-      { text: "Business expo or workshop", field: "Commerce" },
-      { text: "Art gallery or creative writing", field: "Arts" },
-    ],
-  },
+const careerDomains = [
+    {
+        id: "technology",
+        name: "Technology & Engineering",
+        description:
+            "Create and improve software, digital products, machines, and technical systems.",
+        careers: "Software developer, engineer, data analyst, product designer",
+    },
+    {
+        id: "healthcare",
+        name: "Healthcare & Life Sciences",
+        description:
+            "Support health and wellbeing through patient care, research, and medical innovation.",
+        careers: "Nurse, physician, lab scientist, public health specialist",
+    },
+    {
+        id: "business",
+        name: "Business, Finance & Entrepreneurship",
+        description: "Build organizations, manage money, understand markets, and grow new ideas.",
+        careers: "Accountant, financial analyst, entrepreneur, business consultant",
+    },
+    {
+        id: "creative",
+        name: "Creative Arts, Design & Media",
+        description:
+            "Use visual, written, or performing arts to tell stories and shape experiences.",
+        careers: "Graphic designer, filmmaker, writer, animator",
+    },
+    {
+        id: "education",
+        name: "Education, Psychology & Social Impact",
+        description: "Help people learn, grow, and navigate personal or community challenges.",
+        careers: "Teacher, counsellor, learning designer, social worker",
+    },
+    {
+        id: "public-service",
+        name: "Law, Government & Public Policy",
+        description: "Work with laws, public institutions, and policies that affect communities.",
+        careers: "Lawyer, policy analyst, civil servant, community advocate",
+    },
+    {
+        id: "environment",
+        name: "Environment, Agriculture & Sustainability",
+        description:
+            "Protect natural resources and develop sustainable ways to produce food and energy.",
+        careers: "Environmental scientist, agronomist, conservationist, sustainability analyst",
+    },
+    {
+        id: "operations",
+        name: "Skilled Trades, Manufacturing & Operations",
+        description: "Build, repair, produce, and deliver the practical systems people rely on.",
+        careers: "Electrician, technician, operations manager, logistics specialist",
+    },
 ];
 
+const questions = [
+    {
+        question: "Which kind of challenge would you most enjoy working on?",
+        options: [
+            { text: "Designing a useful app or improving a machine", domain: "technology" },
+            { text: "Finding better ways to prevent or treat illness", domain: "healthcare" },
+            { text: "Helping an organization grow or use money wisely", domain: "business" },
+            {
+                text: "Creating a story, visual identity, or memorable experience",
+                domain: "creative",
+            },
+            {
+                text: "Helping someone learn or overcome a personal challenge",
+                domain: "education",
+            },
+            {
+                text: "Making a rule, service, or public decision fairer",
+                domain: "public-service",
+            },
+            {
+                text: "Reducing pollution or making food and energy more sustainable",
+                domain: "environment",
+            },
+            { text: "Fixing equipment or making a process work better", domain: "operations" },
+        ],
+    },
+    {
+        question: "What would you most like to spend your workday doing?",
+        options: [
+            { text: "Solving technical problems and testing ideas", domain: "technology" },
+            { text: "Caring for people or investigating health questions", domain: "healthcare" },
+            {
+                text: "Planning projects, negotiating, or analyzing business results",
+                domain: "business",
+            },
+            {
+                text: "Making designs, media, performances, or written content",
+                domain: "creative",
+            },
+            { text: "Teaching, coaching, or supporting people one-to-one", domain: "education" },
+            {
+                text: "Researching laws, public issues, or community needs",
+                domain: "public-service",
+            },
+            {
+                text: "Working with land, wildlife, climate, or renewable resources",
+                domain: "environment",
+            },
+            {
+                text: "Building, maintaining, or coordinating real-world operations",
+                domain: "operations",
+            },
+        ],
+    },
+    {
+        question: "Which outcome would make you feel most proud?",
+        options: [
+            { text: "A tool or system that makes a difficult task easier", domain: "technology" },
+            {
+                text: "Someone receiving better care or a health breakthrough",
+                domain: "healthcare",
+            },
+            { text: "A successful business, project, or financial plan", domain: "business" },
+            { text: "Work that moves, informs, or inspires an audience", domain: "creative" },
+            {
+                text: "A person gaining confidence, knowledge, or opportunity",
+                domain: "education",
+            },
+            {
+                text: "A policy or decision that protects people's rights",
+                domain: "public-service",
+            },
+            {
+                text: "A healthier ecosystem or a more sustainable community",
+                domain: "environment",
+            },
+            {
+                text: "A reliable product, building, or service delivered well",
+                domain: "operations",
+            },
+        ],
+    },
+    {
+        question: "Which strength would you most like to use in your career?",
+        options: [
+            { text: "Logical thinking and curiosity about how things work", domain: "technology" },
+            { text: "Careful observation and compassion", domain: "healthcare" },
+            {
+                text: "Decision-making, organization, and working with numbers",
+                domain: "business",
+            },
+            { text: "Imagination and communicating ideas", domain: "creative" },
+            { text: "Listening, explaining, and encouraging others", domain: "education" },
+            {
+                text: "Reasoning, research, and standing up for what is right",
+                domain: "public-service",
+            },
+            {
+                text: "Understanding nature and thinking about long-term impact",
+                domain: "environment",
+            },
+            { text: "Practical problem-solving and attention to detail", domain: "operations" },
+        ],
+    },
+    {
+        question: "Which project would you choose to join?",
+        options: [
+            { text: "Build a digital service or prototype a new device", domain: "technology" },
+            { text: "Run a health study or improve a care experience", domain: "healthcare" },
+            { text: "Create a business plan or manage a project budget", domain: "business" },
+            { text: "Produce a short film, campaign, or design portfolio", domain: "creative" },
+            { text: "Develop a workshop or a program for young people", domain: "education" },
+            {
+                text: "Research a local issue and recommend a public solution",
+                domain: "public-service",
+            },
+            { text: "Restore a habitat or plan a sustainable garden", domain: "environment" },
+            {
+                text: "Make a product, repair a system, or improve a workflow",
+                domain: "operations",
+            },
+        ],
+    },
+    {
+        question: "What kind of work setting appeals to you most?",
+        options: [
+            { text: "A technology team, engineering site, or research lab", domain: "technology" },
+            {
+                text: "A clinic, hospital, laboratory, or health organization",
+                domain: "healthcare",
+            },
+            { text: "A company, bank, startup, or consulting team", domain: "business" },
+            { text: "A studio, newsroom, agency, or production space", domain: "creative" },
+            {
+                text: "A school, university, community group, or support service",
+                domain: "education",
+            },
+            {
+                text: "A court, government office, nonprofit, or advocacy group",
+                domain: "public-service",
+            },
+            {
+                text: "A farm, field site, conservation group, or energy project",
+                domain: "environment",
+            },
+            {
+                text: "A workshop, construction site, factory, or logistics hub",
+                domain: "operations",
+            },
+        ],
+    },
+];
+
+const initialScores = Object.fromEntries(careerDomains.map(({ id }) => [id, 0]));
+
 const CareerCounsellingQuiz = () => {
-  const [currentQuestion, setCurrentQuestion] = useState(0);
-  const [scores, setScores] = useState({
-    Engineering: 0,
-    Medical: 0,
-    Commerce: 0,
-    Arts: 0,
-  });
-  const [result, setResult] = useState(null);
+    const [currentQuestion, setCurrentQuestion] = useState(0);
+    const [scores, setScores] = useState(initialScores);
+    const [results, setResults] = useState(null);
 
-  const handleOptionClick = (field) => {
-    const updatedScores = {
-      ...scores,
-      [field]: scores[field] + 1,
+    const handleOptionClick = (domainId) => {
+        const updatedScores = {
+            ...scores,
+            [domainId]: scores[domainId] + 1,
+        };
+        setScores(updatedScores);
+
+        const nextQuestion = currentQuestion + 1;
+        if (nextQuestion < questions.length) {
+            setCurrentQuestion(nextQuestion);
+            return;
+        }
+
+        const rankedDomains = careerDomains
+            .map((domain) => ({ ...domain, score: updatedScores[domain.id] }))
+            .sort((a, b) => b.score - a.score)
+            .filter((domain) => domain.score > 0);
+        const cutoffScore = rankedDomains[Math.min(2, rankedDomains.length - 1)]?.score;
+        setResults(
+            rankedDomains.filter((domain, index) => index < 3 || domain.score === cutoffScore)
+        );
     };
-    setScores(updatedScores);
 
-    const nextQuestion = currentQuestion + 1;
-    if (nextQuestion < questions.length) {
-      setCurrentQuestion(nextQuestion);
-    } else {
-      const maxField = Object.keys(updatedScores).reduce((a, b) =>
-        updatedScores[a] > updatedScores[b] ? a : b
-      );
-      setResult(maxField);
-    }
-  };
+    const resetQuiz = () => {
+        setCurrentQuestion(0);
+        setScores(initialScores);
+        setResults(null);
+    };
 
-  const resetQuiz = () => {
-    setCurrentQuestion(0);
-    setScores({ Engineering: 0, Medical: 0, Commerce: 0, Arts: 0 });
-    setResult(null);
-  };
+    return (
+        <div className="mx-auto mt-10 w-full max-w-4xl px-4 py-8 sm:px-8">
+            <header className="mb-8 text-center">
+                <h1 className="text-3xl font-bold text-blue-700">Career Interests Quiz</h1>
+                <p className="mt-2 text-gray-600">
+                    Explore career areas that fit the work you enjoy, the strengths you want to
+                    use, and the impact you want to make.
+                </p>
+            </header>
 
-  return (
-    <div className="p-8 mt-10 max-w-3xl mx-auto">
-      <h2 className="text-3xl font-bold mb-6 text-blue-700 text-center">
-        Career Counselling Quiz
-      </h2>
-
-      {result ? (
-        <div className="text-center">
-          <h3 className="text-2xl font-semibold mb-4 text-blue-900">
-            Your Recommended Career Path:
-          </h3>
-          <p className="text-xl text-blue-600 mb-6">{result}</p>
-          <button
-            className="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700 transition"
-            onClick={resetQuiz}
-          >
-            Retake Quiz
-          </button>
-          <div className="w-full p-4">
-            <CareerPathAI/>
-          </div>
+            {results ? (
+                <section aria-labelledby="career-results-heading">
+                    <h2
+                        id="career-results-heading"
+                        className="mb-2 text-2xl font-semibold text-blue-900"
+                    >
+                        Career domains to explore
+                    </h2>
+                    <p className="mb-6 text-gray-600">
+                        These are starting points based on your answers, not a fixed career
+                        decision.
+                    </p>
+                    <div className="grid gap-4">
+                        {results.map((domain, index) => (
+                            <article
+                                key={domain.id}
+                                className="rounded-lg border border-blue-200 bg-blue-50 p-5"
+                            >
+                                <h3 className="text-xl font-semibold text-blue-800">
+                                    {index + 1}. {domain.name}
+                                </h3>
+                                <p className="mt-2 text-gray-700">{domain.description}</p>
+                                <p className="mt-3 text-sm text-gray-600">
+                                    <span className="font-semibold">Careers to explore:</span>{" "}
+                                    {domain.careers}
+                                </p>
+                                <p className="mt-2 text-sm font-medium text-blue-700">
+                                    Matched {domain.score} of {questions.length} answers
+                                </p>
+                            </article>
+                        ))}
+                    </div>
+                    <div className="mt-6 text-center">
+                        <button
+                            className="rounded bg-blue-600 px-6 py-2 text-white transition hover:bg-blue-700"
+                            onClick={resetQuiz}
+                        >
+                            Retake Quiz
+                        </button>
+                    </div>
+                    <div className="mt-8">
+                        <CareerPathAI />
+                    </div>
+                </section>
+            ) : (
+                <section aria-live="polite">
+                    <div className="mb-3 flex items-center justify-between text-sm text-gray-600">
+                        <span>
+                            Question {currentQuestion + 1} of {questions.length}
+                        </span>
+                        <span>
+                            {Math.round((currentQuestion / questions.length) * 100)}% complete
+                        </span>
+                    </div>
+                    <div
+                        className="mb-6 h-2 overflow-hidden rounded-full bg-blue-100"
+                        role="progressbar"
+                        aria-valuenow={currentQuestion}
+                        aria-valuemin={0}
+                        aria-valuemax={questions.length}
+                        aria-label="Quiz progress"
+                    >
+                        <div
+                            className="h-full rounded-full bg-blue-600 transition-all"
+                            style={{
+                                width: `${(currentQuestion / questions.length) * 100}%`,
+                            }}
+                        />
+                    </div>
+                    <h2 className="mb-5 text-xl font-medium text-blue-900">
+                        {questions[currentQuestion].question}
+                    </h2>
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                        {questions[currentQuestion].options.map((option) => (
+                            <button
+                                key={option.domain}
+                                onClick={() => handleOptionClick(option.domain)}
+                                className="rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-left text-blue-900 transition hover:border-blue-400 hover:bg-blue-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            >
+                                {option.text}
+                            </button>
+                        ))}
+                    </div>
+                </section>
+            )}
         </div>
-      ) : (
-        <div>
-          <h3 className="text-xl font-medium mb-4 text-blue-800">
-            Q{currentQuestion + 1} of {questions.length}:{" "}
-            {questions[currentQuestion].question}
-          </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {questions[currentQuestion].options.map((option, index) => (
-              <button
-                key={index}
-                onClick={() => handleOptionClick(option.field)}
-                className="bg-blue-100 text-blue-900 px-4 py-2 rounded-lg hover:bg-blue-200 border border-blue-300 transition duration-200 text-left"
-              >
-                {option.text}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-    </div>
-  );
+    );
 };
 
 export default CareerCounsellingQuiz;

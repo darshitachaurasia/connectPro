@@ -5,7 +5,12 @@
   "type": "module",
   "scripts": {
     "start": "node index.js",
-    "server": "nodemon index.js"
+    "server": "nodemon index.js",
+    "oa:seed": "node scripts/oa-catalog.js seed",
+    "oa:backfill": "node scripts/oa-catalog.js backfill",
+    "oa:evaluate": "node scripts/oa-evaluation.js",
+    "oa:demo": "node scripts/oa-demo.js",
+    "oa:test": "node --test tests/oaPrep.test.js"
   },
   "keywords": [],
   "author": "",
