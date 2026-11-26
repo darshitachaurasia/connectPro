@@ -43,8 +43,10 @@ button {
     cursor: pointer;
 }
 
-a {
-    color: var(--app-primary);
+@layer base {
+    a {
+        color: var(--app-primary);
+    }
 }
 
 .app-shell {
