@@ -19,7 +19,7 @@ function App() {
             <div className="flex w-full flex-1 flex-col">
                 <ToastContainer />
                 <Header />
-                <main className="app-main flex-1">
+                <main className="app-main flex flex-1 flex-col">
                     <Outlet />
                 </main>
             </div>

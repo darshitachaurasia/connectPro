@@ -91,7 +91,7 @@ const MentorPayment = () => {
       dataIndex: "amount",
       key: "amount",
       render: (text) => (
-        <span className="text-lg font-semibold text-orange-600">{text}</span>
+        <span className="text-lg font-semibold text-blue-600">{text}</span>
       ),
     },
     {
@@ -135,8 +135,8 @@ const MentorPayment = () => {
     
       <div className="p-6 bg-white rounded-lg shadow-lg">
         <div className="flex items-center mb-4">
-          <MdOutlineCurrencyRupee className="mr-2 text-3xl text-orange-500" />
-          <h2 className="text-2xl font-bold text-orange-600">Payment History</h2>
+          <MdOutlineCurrencyRupee className="mr-2 text-3xl text-blue-500" />
+          <h2 className="text-2xl font-bold text-blue-600">Payment History</h2>
         </div>
 
         {/* Search bar for filtering */}
@@ -162,7 +162,7 @@ const MentorPayment = () => {
             pageSizeOptions: ["3", "5", "10"], // Options for page size
           }}
           className="w-full"
-          rowClassName="hover:bg-orange-100 transition-all"
+          rowClassName="hover:bg-blue-50 transition-all"
           bordered
         />
 
@@ -171,7 +171,7 @@ const MentorPayment = () => {
           <Button
             type="primary"
             icon={<AiOutlineDollarCircle />}
-            className="bg-orange-600 hover:bg-orange-700 text-white"
+            className="bg-blue-600 hover:bg-blue-700 text-white"
             onClick={exportToExcel} // Call the export function on click
           >
             Export Payment History

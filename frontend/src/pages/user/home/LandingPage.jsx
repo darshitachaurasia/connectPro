@@ -29,7 +29,7 @@ const guidanceOptions = [
     prompt: "Have strengths, need ideas?",
     action: "Explore career matches",
     to: "/path",
-    accent: "bg-violet-50 text-violet-700",
+    accent: "bg-blue-50 text-blue-700",
   },
   {
     number: "03",
@@ -112,7 +112,7 @@ function LandingPage() {
           <div className="relative mx-auto w-full max-w-lg">
             <div
               aria-hidden="true"
-              className="absolute inset-8 rounded-[2.5rem] bg-gradient-to-br from-blue-200/70 via-indigo-100/60 to-cyan-100/70 blur-2xl"
+              className="absolute inset-8 rounded-[2.5rem] bg-gradient-to-br from-blue-200/70 via-blue-100/60 to-blue-50/70 blur-2xl"
             />
             <div className="relative rounded-[2rem] border border-white/80 bg-white/85 p-5 shadow-2xl shadow-slate-900/10 backdrop-blur sm:p-7">
               <div className="flex items-start justify-between gap-4">
@@ -132,7 +132,7 @@ function LandingPage() {
               </div>
 
               <div className="my-7 flex items-center gap-3 rounded-2xl bg-slate-50 p-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-blue-700">
                   <Sparkles size={20} aria-hidden="true" />
                 </div>
                 <div>

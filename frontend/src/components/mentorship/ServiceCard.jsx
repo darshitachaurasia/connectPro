@@ -7,7 +7,7 @@ const ServiceCard = ({ service, onEdit, onToggleActive }) => {
       {/* Service Icon */}
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-3">
-          <FaPhone className="text-purple-600" size={24} /> {/* Example icon */}
+          <FaPhone className="text-blue-600" size={24} /> {/* Example icon */}
           <h3 className="text-xl font-semibold text-gray-800">
             {service?.name}
           </h3>

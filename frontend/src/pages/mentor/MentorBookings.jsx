@@ -65,8 +65,8 @@ const MentorBookings = () => {
             onClick={() => setActiveTab("upcoming")}
             style={{
               backgroundColor:
-                activeTab === "upcoming" ? "#1890ff" : "#f0f0f0",
-              color: activeTab === "upcoming" ? "#fff" : "#000",
+                activeTab === "upcoming" ? "var(--app-primary)" : "var(--app-page)",
+              color: activeTab === "upcoming" ? "var(--app-surface)" : "var(--app-ink)",
             }}
           >
             Upcoming Bookings
@@ -75,8 +75,8 @@ const MentorBookings = () => {
             type={activeTab === "past" ? "primary" : "default"}
             onClick={() => setActiveTab("past")}
             style={{
-              backgroundColor: activeTab === "past" ? "#1890ff" : "#f0f0f0",
-              color: activeTab === "past" ? "#fff" : "#000",
+              backgroundColor: activeTab === "past" ? "var(--app-primary)" : "var(--app-page)",
+              color: activeTab === "past" ? "var(--app-surface)" : "var(--app-ink)",
             }}
           >
             Past Bookings

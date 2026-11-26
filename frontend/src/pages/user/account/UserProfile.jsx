@@ -96,18 +96,18 @@ export default function UserProfilePage() {
 
     if (userStatus === "loading")
         return (
-            <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-[#0c0822] to-[#2d0727]">
+            <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-blue-950 to-blue-800">
                 <div className="text-white text-xl font-semibold">Loading profile...</div>
             </div>
         );
 
     return (
-        <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-blue-950 to-blue-700 px-4">
+        <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-blue-950 to-blue-800 px-4">
             <div className="w-full max-w-4xl bg-white/10 backdrop-blur-md text-white rounded-2xl p-10 border border-white/20 shadow-2xl">
                 {/* Avatar */}
                 <div className="flex flex-col items-center mb-6">
                     <div className="relative w-28 h-28">
-                        <div className="w-28 h-28 rounded-full bg-gradient-to-br from-blue-400 to-purple-600 flex items-center justify-center text-5xl font-bold shadow-lg overflow-hidden">
+                        <div className="w-28 h-28 rounded-full bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-5xl font-bold shadow-lg overflow-hidden">
                             {(userProfile || user)?.profilePicture ? (
                                 <img src={(userProfile || user).profilePicture} alt="Avatar" className="w-full h-full object-cover rounded-full" />
                             ) : (
@@ -220,7 +220,7 @@ const InputField = ({ label, name, type = "text", register, errors }) => (
             className="w-full rounded-lg px-4 py-2 bg-white/20 border border-white/30 text-white placeholder-white/60 focus:outline-none"
             {...register(name)}
         />
-        {errors?.[name] && <p className="text-blue-200 text-xs mt-1">{errors[name].message}</p>}
+        {errors?.[name] && <p className="text-red-300 text-xs mt-1">{errors[name].message}</p>}
     </div>
 );
 
@@ -249,7 +249,7 @@ const ReadOnlyField = ({ label, name, value, isVerified, onVerify }) => (
                     type="button"
                     onClick={onVerify}
                     disabled={isVerified}
-                    className={`ml-2 px-3 py-1 rounded ${isVerified ? "bg-green-500" : "bg-blue-500 hover:bg-blue-600"} text-white text-xs font-semibold`}
+                    className={`ml-2 px-3 py-1 rounded ${isVerified ? "bg-green-500" : "bg-blue-600 hover:bg-blue-700"} text-white text-xs font-semibold`}
                 >
                     {isVerified ? "Verified" : "Verify"}
                 </button>

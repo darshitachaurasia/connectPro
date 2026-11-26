@@ -68,7 +68,7 @@ const PaymentPage = () => {
           }
         },
         theme: {
-          color: "#3399cc",
+          color: getComputedStyle(document.documentElement).getPropertyValue("--app-primary").trim(),
         },
       };
 
@@ -111,7 +111,7 @@ const PaymentPage = () => {
         {/* Payment Button */}
         <button
           onClick={handlePaymentProcess}
-          className="w-full mt-4 bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-lg"
+          className="w-full mt-4 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg"
         >
           Proceed to Pay ₹{price}
         </button>

@@ -112,12 +112,12 @@ export default function CareerChat() {
   };
 
   return (
-    <Layout style={{ minHeight: "100vh", background: "#f7f9fc" }}>
+    <Layout style={{ minHeight: "100vh", background: "var(--app-page)" }}>
       {/* Header */}
       <Header
         style={{
-          background: "#fff",
-          borderBottom: "1px solid #f0f0f0",
+          background: "var(--app-surface)",
+          borderBottom: "1px solid var(--app-border)",
           padding: "0 24px",
           display: "flex",
           justifyContent: "space-between",
@@ -135,7 +135,7 @@ export default function CareerChat() {
             Back
           </Button>
           <Space>
-            <Avatar icon={<RobotOutlined />} style={{ backgroundColor: "#1890ff" }} />
+            <Avatar icon={<RobotOutlined />} style={{ backgroundColor: "var(--app-primary)" }} />
             <div>
               <Title level={5} style={{ margin: 0 }}>
                 AI Career Advisor
@@ -181,7 +181,7 @@ export default function CareerChat() {
             overflowY: "auto",
             marginBottom: 16,
             borderRadius: 12,
-            background: "#fff",
+            background: "var(--app-surface)",
             boxShadow: "0 2px 12px rgba(0,0,0,0.05)"
           }}
           bodyStyle={{ padding: "16px" }}
@@ -199,8 +199,8 @@ export default function CareerChat() {
                   {message.sender === "ai" && <Avatar icon={<RobotOutlined />} />}
                   <div
                     style={{
-                      background: message.sender === "user" ? "#1890ff" : "#f5f5f5",
-                      color: message.sender === "user" ? "#fff" : "#000",
+                      background: message.sender === "user" ? "var(--app-primary)" : "var(--app-page)",
+                      color: message.sender === "user" ? "var(--app-surface)" : "var(--app-ink)",
                       padding: "12px 16px",
                       borderRadius: 12,
                       maxWidth: "70%",
@@ -236,7 +236,7 @@ export default function CareerChat() {
                     </div>
                   </div>
                   {message.sender === "user" && (
-                    <Avatar icon={<UserOutlined />} style={{ backgroundColor: "#1890ff" }} />
+                    <Avatar icon={<UserOutlined />} style={{ backgroundColor: "var(--app-primary)" }} />
                   )}
                 </Space>
               </div>
@@ -247,7 +247,7 @@ export default function CareerChat() {
                   <Avatar icon={<RobotOutlined />} />
                   <div
                     style={{
-                      background: "#f5f5f5",
+                      background: "var(--app-page)",
                       padding: "12px 16px",
                       borderRadius: 12
                     }}
@@ -286,8 +286,8 @@ export default function CareerChat() {
         <Divider />
         <Row gutter={[16, 16]} style={{ marginTop: 8 }}>
           <Col xs={24} md={8}>
-            <Card bordered={false} style={{ textAlign: "center", background: "#fafafa" }}>
-              <BulbOutlined style={{ fontSize: 32, color: "#1890ff" }} />
+            <Card bordered={false} style={{ textAlign: "center", background: "var(--app-page)" }}>
+              <BulbOutlined style={{ fontSize: 32, color: "var(--app-primary)" }} />
               <Title level={5}>Career Guidance</Title>
               <Text type="secondary">
                 Get personalized advice on career paths and transitions
@@ -295,8 +295,8 @@ export default function CareerChat() {
             </Card>
           </Col>
           <Col xs={24} md={8}>
-            <Card bordered={false} style={{ textAlign: "center", background: "#fafafa" }}>
-              <RiseOutlined style={{ fontSize: 32, color: "#1890ff" }} />
+            <Card bordered={false} style={{ textAlign: "center", background: "var(--app-page)" }}>
+              <RiseOutlined style={{ fontSize: 32, color: "var(--app-primary)" }} />
               <Title level={5}>Market Insights</Title>
               <Text type="secondary">
                 Stay updated with latest industry trends and demands
@@ -304,8 +304,8 @@ export default function CareerChat() {
             </Card>
           </Col>
           <Col xs={24} md={8}>
-            <Card bordered={false} style={{ textAlign: "center", background: "#fafafa" }}>
-              <TeamOutlined style={{ fontSize: 32, color: "#1890ff" }} />
+            <Card bordered={false} style={{ textAlign: "center", background: "var(--app-page)" }}>
+              <TeamOutlined style={{ fontSize: 32, color: "var(--app-primary)" }} />
               <Title level={5}>Skill Development</Title>
               <Text type="secondary">
                 Learn what skills you need for your target role

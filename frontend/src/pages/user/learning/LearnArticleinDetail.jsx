@@ -31,17 +31,17 @@ function LearnArticleInDetail() {
   }
 
   return (
-    <div className='eco-static-bg'>
+    <div className='bg-app-page'>
       <div className="max-w-3xl mx-auto p-6">
-        <div className="bg-green-50 shadow-lg rounded-lg overflow-hidden">
+        <div className="bg-app-surface shadow-lg rounded-lg overflow-hidden">
           <img
             src={article.coverImage}
             alt={article.title}
             className="w-full h-64 object-cover"
           />
           <div className="p-6">
-            <h1 className="text-3xl font-bold text-green-800 mb-2">{article.title}</h1>
-            <div className="flex justify-between text-sm text-green-900 mb-4">
+            <h1 className="text-3xl font-bold text-blue-800 mb-2">{article.title}</h1>
+            <div className="flex justify-between text-sm text-app-ink mb-4">
               <span>By {article.author}</span>
               <span>{new Date(article.createdAt).toLocaleDateString()}</span>
             </div>
@@ -51,21 +51,21 @@ function LearnArticleInDetail() {
               <button
                 onClick={handleLike}
                 className={`px-3 py-1 rounded-full text-sm font-medium transition-all duration-200 ${
-                  liked ? 'bg-green-800 text-green-100' : 'bg-green-200 text-green-800'
+                  liked ? 'bg-blue-700 text-white' : 'bg-blue-100 text-blue-800'
                 }`}
               >
                 {liked ? 'Liked' : 'Like'}
               </button>
-              <span className="text-green-800 text-sm">{likes} {likes === 1 ? 'like' : 'likes'}</span>
+              <span className="text-blue-800 text-sm">{likes} {likes === 1 ? 'like' : 'likes'}</span>
             </div>
 
-            <p className="text-green-900 text-base leading-relaxed">{article.content}</p>
+            <p className="text-app-ink text-base leading-relaxed">{article.content}</p>
 
             <div className="mt-4 flex flex-wrap gap-2">
               {article.tags.map((tag, idx) => (
                 <span
                   key={idx}
-                  className="bg-green-200 text-green-800 px-2 py-1 rounded-full text-xs"
+                  className="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs"
                 >
                   #{tag}
                 </span>

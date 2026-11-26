@@ -413,7 +413,7 @@ export default function BookingPage() {
           <div className="lg:col-span-1">
             <div className="sticky top-6">
                 <Card className="overflow-hidden rounded-2xl border-0 shadow-xl">
-                  <div className="-mx-6 -mt-6 mb-5 bg-gradient-to-br from-blue-700 to-indigo-800 px-6 py-7 text-white">
+                  <div className="-mx-6 -mt-6 mb-5 bg-gradient-to-br from-blue-700 to-blue-950 px-6 py-7 text-white">
                     <div className="flex items-center gap-4">
                       <Avatar size={64} src={mentor.profile?.profileImage} className="shrink-0 border-2 border-white/70">
                         {mentor.fullname?.[0]?.toUpperCase()}

@@ -74,7 +74,7 @@ export default function MentorsPage() {
   const filteredMentors = mentors;
 
   return (
-    <div style={{ padding: 24, background: "#f5f5f5", minHeight: "100vh" }}>
+    <div style={{ padding: 24, background: "var(--app-page)", minHeight: "100vh" }}>
       <Row justify="space-between" align="middle" style={{ marginBottom: 20 }}>
         <Col>
           <Title level={2} style={{ marginBottom: 0 }}>
@@ -190,9 +190,9 @@ export default function MentorsPage() {
                 className="group h-full overflow-hidden !rounded-3xl !border-0 !shadow-[0_12px_40px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-1 hover:!shadow-[0_20px_50px_rgba(37,99,235,0.16)]"
                 styles={{ body: { display: "flex", flexDirection: "column", height: "100%", padding: 0 } }}
               >
-                      <div className="relative h-28 overflow-hidden bg-gradient-to-br from-blue-700 via-indigo-700 to-violet-800">
+                      <div className="relative h-28 overflow-hidden bg-gradient-to-br from-blue-700 to-blue-950">
                         <div className="absolute -right-8 -top-16 h-48 w-48 rounded-full border-[24px] border-white/10" />
-                        <div className="absolute -bottom-16 left-1/3 h-32 w-32 rounded-full bg-cyan-300/20 blur-2xl" />
+                        <div className="absolute -bottom-16 left-1/3 h-32 w-32 rounded-full bg-blue-300/20 blur-2xl" />
                         {mentor.availability && (
                           <span className="absolute right-4 top-4 rounded-full border border-white/20 bg-white/15 px-3 py-1 text-xs font-medium text-white backdrop-blur">
                             {mentor.availability}

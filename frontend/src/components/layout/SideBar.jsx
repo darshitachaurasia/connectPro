@@ -99,9 +99,9 @@ function SideBar() {
         styles={{ body: { padding: 0 }, header: { display: "none" } }}
       >
         <div className="flex h-full flex-col bg-white">
-          <div className="relative overflow-hidden bg-gradient-to-br from-blue-700 via-blue-800 to-indigo-900 px-6 pb-7 pt-8 text-white">
+          <div className="relative overflow-hidden bg-gradient-to-br from-blue-700 to-blue-950 px-6 pb-7 pt-8 text-white">
             <div className="pointer-events-none absolute -right-12 -top-20 h-52 w-52 rounded-full border-[28px] border-white/10" />
-            <div className="pointer-events-none absolute -bottom-16 left-1/3 h-36 w-36 rounded-full bg-cyan-300/20 blur-2xl" />
+            <div className="pointer-events-none absolute -bottom-16 left-1/3 h-36 w-36 rounded-full bg-blue-300/20 blur-2xl" />
             <div className="relative flex items-start justify-between gap-4">
               <div>
                 <p className="mb-1 text-xs font-semibold uppercase tracking-[0.2em] text-blue-200">

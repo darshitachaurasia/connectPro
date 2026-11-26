@@ -1,7 +1,8 @@
 import { useEffect } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { loginUser } from "../../redux/authSlice";
-import { Button, Input, Logo } from "../index";
+import Input from "../ui/Input";
+import AuthLayout from "./AuthLayout";
 import { useDispatch, useSelector } from "react-redux";
 import { useForm } from "react-hook-form";
 
@@ -37,56 +38,40 @@ function Login() {
   }, [user, navigate, location.state]);
 
   return (
-    <div className="flex items-center justify-center w-full min-h-screen bg-gradient-to-br from-blue-800 to-blue-900">
-      <div className="mx-auto w-full max-w-lg bg-white rounded-xl p-10 border border-blue-300 text-blue-900 shadow-lg">
-        <div className="mb-4 flex justify-center">
-          <span className="inline-block w-full max-w-[100px]">
-            <Logo width="100%" />
-          </span>
-        </div>
-        <h2 className="text-center text-2xl font-bold leading-tight">
-          Sign in to your account
-        </h2>
-
-        <div style={{ minHeight: 28 }} className="mt-6 text-center flex items-center justify-center">
-          {error ? (
-            <p className="text-red-500 w-full">{error}</p>
-          ) : null}
-        </div>
-
-        <form onSubmit={handleSubmit(onSubmit)} className="mt-8 space-y-5">
-          <Input
-            label="Email:"
-            placeholder="Enter your email"
-            type="email"
-            {...register("email", {
-              required: "Email is required",
-              pattern: {
-                value: /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/,
-                message: "Enter a valid email address",
-              },
-            })}
-          />
-          <Input
-            label="Password:"
-            type="password"
-            placeholder="Enter your password"
-            {...register("password", {
-              required: "Password is required",
-            })}
-          />
-          <p className="mt-2 text-center text-base text-blue-700">
-            Don't have an account?{" "}
-            <Link to="/signup" className="font-semibold text-blue-600 hover:underline">
-              Sign Up
-            </Link>
-          </p>
-          <Button type="submit" className="w-full" disabled={status === "loading"}>
-            {status === "loading" ? "Logging in..." : "Login"}
-          </Button>
-        </form>
-      </div>
-    </div>
+    <AuthLayout
+      title="Sign in to your account"
+      error={error}
+      onSubmit={handleSubmit(onSubmit)}
+      loading={status === "loading"}
+      submitLabel="Log in"
+      loadingLabel="Logging in..."
+      prompt="Don't have an account?"
+      linkTo="/signup"
+      linkLabel="Sign up"
+    >
+      <Input
+        label="Email"
+        autoComplete="email"
+        placeholder="Enter your email"
+        type="email"
+        {...register("email", {
+          required: "Email is required",
+          pattern: {
+            value: /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/,
+            message: "Enter a valid email address",
+          },
+        })}
+      />
+      <Input
+        label="Password"
+        autoComplete="current-password"
+        type="password"
+        placeholder="Enter your password"
+        {...register("password", {
+          required: "Password is required",
+        })}
+      />
+    </AuthLayout>
   );
 }
 

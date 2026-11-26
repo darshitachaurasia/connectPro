@@ -157,23 +157,27 @@ const router = createBrowserRouter([
     },
 ]);
 
+const appStyles = getComputedStyle(document.documentElement);
+const appToken = (name) => appStyles.getPropertyValue(`--app-${name}`).trim();
+
 ReactDOM.createRoot(document.getElementById("root")).render(
     <React.StrictMode>
         <Provider store={store}>
             <ConfigProvider
                 theme={{
                     token: {
-                        colorPrimary: "#2563eb",
-                        colorInfo: "#2563eb",
+                        colorPrimary: appToken("primary"),
+                        colorInfo: appToken("primary"),
                         colorSuccess: "#16a34a",
                         colorWarning: "#d97706",
                         colorError: "#dc2626",
-                        colorText: "#0f172a",
-                        colorTextSecondary: "#64748b",
-                        colorBgLayout: "#f8fafc",
-                        colorBorder: "#e2e8f0",
+                        colorText: appToken("ink"),
+                        colorTextSecondary: appToken("muted"),
+                        colorBgLayout: appToken("page"),
+                        colorBgContainer: appToken("surface"),
+                        colorBorder: appToken("border"),
                         borderRadius: 12,
-                        fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+                        fontFamily: appToken("font"),
                         controlHeight: 40,
                     },
                     components: {

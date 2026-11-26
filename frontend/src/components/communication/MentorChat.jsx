@@ -44,7 +44,7 @@ export default function MentorChat() {
     <div style={{ padding: "1rem" }}>
       <div style={{
         marginBottom: "1rem", height: "300px", overflowY: "auto",
-        border: "1px solid #ccc", padding: "0.5rem"
+        border: "1px solid var(--app-border)", padding: "0.5rem"
       }}>
         {chat.map((msg, i) => (
           <p key={i} style={{ margin: 0 }}>

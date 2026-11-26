@@ -1,9 +1,7 @@
 import { useState } from "react";
-import { Layout, Typography, Input, Button, Card, Spin, Alert } from "antd";
+import { Input, Button, Card, Spin, Alert } from "antd";
 import { useCareerCounsellor} from "../../../apiManager/useCareerCounsellor"
 import ReactMarkdown from "react-markdown";
-
-const { Title } = Typography;
 
 const SUGGESTION_PROMPTS = [
   "Software Engineer",
@@ -28,22 +26,19 @@ export default function Counsellor() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col justify-center bg-slate-50 font-sans">
-      <header className="bg-blue-600 shadow-md">
-        <div className="mx-auto max-w-4xl px-4 py-3">
-          <Title level={2} className="!text-white !m-0 !font-bold">
+    <section aria-labelledby="career-counsellor-heading" className="flex-1 bg-app-page">
+      <div className="mx-auto max-w-4xl px-4 py-10 sm:px-8 sm:py-14">
+        <header className="mb-6">
+          <h1 id="career-counsellor-heading" className="text-3xl font-bold tracking-tight text-app-ink sm:text-4xl">
             AI Career Counsellor
-          </Title>
-        </div>
-      </header>
+          </h1>
+          <p className="mt-2 text-base text-app-muted">
+            Get a concise guide on career paths, skills, salaries, and future trends.
+          </p>
+        </header>
 
-      <main className="p-4 sm:p-8">
-        <Card className="mx-auto max-w-screen shadow-lg">
+        <Card className="shadow-sm">
           <div className="flex flex-col gap-6">
-            <p className="text-base text-gray-600">
-              Get a concise guide on career paths, skills, salaries, and future trends.
-            </p>
-
             {/* Input and Button Group */}
             <div className="flex w-full gap-2">
               <Input
@@ -100,7 +95,7 @@ export default function Counsellor() {
             </div>
           </div>
         </Card>
-      </main>
-    </div>
+      </div>
+    </section>
   );
 }

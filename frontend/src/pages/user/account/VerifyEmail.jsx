@@ -47,21 +47,21 @@ export default function VerifyEmail() {
     };
 
     return (
-        <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-[#0c0822] to-[#2d0727] px-4">
+        <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-blue-950 to-blue-800 px-4">
             <div className="w-full max-w-md bg-white/10 backdrop-blur-md text-white rounded-2xl p-10 border border-white/20 shadow-2xl">
                 <h2 className="text-2xl font-bold text-center mb-6">Verify Your Email</h2>
                 <p className="text-center text-white/80 mb-6">
                     Please enter the 6-digit OTP sent to your email address.
                     <br />
-                    <span className="text-pink-300 font-medium">{user?.email}</span>
+                    <span className="text-blue-200 font-medium">{user?.email}</span>
                 </p>
                 {successMsg && <p className="text-center text-green-400 mb-4">{successMsg}</p>}
                 {error && <p className="text-center text-red-400 mb-4">{error}</p>}
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
                     <div>
-                        <label className="block text-pink-300 font-semibold mb-1">OTP</label>
+                        <label className="block text-blue-200 font-semibold mb-1">OTP</label>
                         <input
-                            className="w-full rounded-lg px-4 py-2 bg-white/20 border border-white/30 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-pink-400 text-center tracking-widest text-lg"
+                            className="w-full rounded-lg px-4 py-2 bg-white/20 border border-white/30 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-blue-400 text-center tracking-widest text-lg"
                             placeholder="Enter OTP"
                             maxLength={6}
                             {...register("otp", {
@@ -72,7 +72,7 @@ export default function VerifyEmail() {
                             })}
                         />
                         {errors.otp && (
-                            <p className="text-pink-200 text-xs mt-1">{errors.otp.message}</p>
+                            <p className="text-red-300 text-xs mt-1">{errors.otp.message}</p>
                         )}
                     </div>
                     <Button
@@ -86,7 +86,7 @@ export default function VerifyEmail() {
                 </form>
                 <div className="mt-6 flex flex-col items-center">
                     <button
-                        className="text-pink-400 hover:underline text-sm disabled:opacity-60"
+                        className="text-blue-200 hover:underline text-sm disabled:opacity-60"
                         onClick={handleResend}
                         disabled={resendStatus === "loading"}
                     >

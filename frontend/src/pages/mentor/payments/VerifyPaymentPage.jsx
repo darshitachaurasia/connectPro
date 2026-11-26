@@ -68,7 +68,7 @@ const VerifyPaymentPage = () => {
         {/* Verify Payment Button */}
         <button
           onClick={handleVerify}
-          className="w-full mt-6 bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-lg"
+          className="w-full mt-6 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg"
         >
           Verify Payment
         </button>
