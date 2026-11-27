@@ -37,7 +37,9 @@ export const signUpUser = createAsyncThunk("auth/signup", async (formData, thunk
         if (!data || data.success === false) {
             return thunkAPI.rejectWithValue(data?.message || "Signup failed");
         }
-        return data.data || null;
+        const { accessToken, ...user } = data.data || {};
+        if (accessToken) setToken(accessToken);
+        return data.data ? user : null;
     } catch (error) {
         if (error.response && error.response.data) {
             return thunkAPI.rejectWithValue(error.response.data.message || "Signup failed");

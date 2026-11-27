@@ -104,7 +104,7 @@ const registerUser = asyncHandler(async (req, res) => {
         .cookie("accessToken", accessToken, options)
         .cookie("refreshToken", refreshToken, options)
         .status(201)
-        .json(new ApiResponse(200, createdUser, "User Registered Successfully."));
+        .json(new ApiResponse(200, { ...createdUser.toObject(), accessToken }, "User Registered Successfully."));
 });
 
 const loginUser = asyncHandler(async (req, res) => {

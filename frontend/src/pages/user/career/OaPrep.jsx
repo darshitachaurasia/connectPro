@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Alert, Button, Card, Checkbox, Input, InputNumber, Select, Spin } from "antd";
-import { Navigate } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 import api from "../../../apiManager";
 import { getToken } from "../../../helper";
 
@@ -196,6 +196,7 @@ function PlanForm({ form, setForm, preview, setPreview, provisional, setProvisio
 }
 
 export default function OaPrep() {
+  const location = useLocation();
   const token = getToken();
   const [plans, setPlans] = useState([]);
   const [plan, setPlan] = useState(null);
@@ -241,7 +242,7 @@ export default function OaPrep() {
     }
   }
 
-  if (!token) return <Navigate to="/login" replace />;
+  if (!token) return <Navigate to="/login" state={{ from: location }} replace />;
   return (
     <section className="mx-auto w-full max-w-4xl space-y-5 px-4 py-8 sm:px-6">
       <header className="flex flex-wrap items-center justify-between gap-3">

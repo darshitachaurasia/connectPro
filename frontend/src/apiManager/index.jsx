@@ -27,7 +27,9 @@ AxiosInstance.interceptors.response.use(
                 if (status === 401) {
                     removeToken();
                     sessionStorage.removeItem(USER_STORE_PERSIST);
-                    window.location.href = "/login";
+                    window.location.href = window.location.pathname === "/oa-prep"
+                        ? "/login?next=%2Foa-prep"
+                        : "/login";
                 }
             } else {
                 toast.error("Something went wrong");

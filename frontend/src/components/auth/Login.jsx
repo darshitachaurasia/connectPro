@@ -5,6 +5,7 @@ import Input from "../ui/Input";
 import AuthLayout from "./AuthLayout";
 import { useDispatch, useSelector } from "react-redux";
 import { useForm } from "react-hook-form";
+import { getToken } from "../../helper";
 
 function Login() {
   const navigate = useNavigate();
@@ -27,15 +28,19 @@ function Login() {
   const onSubmit = (data) => dispatch(loginUser(data));
 
   useEffect(() => {
-    if (user) {
-      if (user.role === "admin") navigate("/admin-login");
+    if (user && getToken()) {
+      const from = location.state?.from;
+      const oaPrepRequested = from?.pathname === "/oa-prep" ||
+        new URLSearchParams(location.search).get("next") === "/oa-prep";
+      if (oaPrepRequested) navigate("/oa-prep", { replace: true });
+      else if (user.role === "admin") navigate("/admin-login");
       else if (user.role === "mentor") navigate("/mentor-login");
       else {
-        const returnPath = location.state?.from?.pathname;
+        const returnPath = from?.pathname;
         navigate(returnPath?.startsWith("/booking-page/") ? returnPath : "/user-login");
       }
     }
-  }, [user, navigate, location.state]);
+  }, [user, navigate, location.state, location.search]);
 
   return (
     <AuthLayout
