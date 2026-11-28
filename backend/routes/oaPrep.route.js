@@ -4,13 +4,18 @@ import OaPlan from "../models/oaPlan.model.js";
 import verifyJWT from "../middlewares/auth.js";
 import asyncHandler from "../utils/http/asyncHandler.js";
 import ApiError from "../utils/http/ApiError.js";
+import Joi from "joi";
 import { appendAttempt, publicPlan, replan } from "../services/oa/plan.js";
 import { redactProfile } from "../services/oa/retrieval.js";
 import { studyDays } from "../services/oa/scheduler.js";
+import { askAboutPrep, assistantTimeoutMs } from "../services/oa/assistant.js";
 import { attemptSchema, explainToday, inviteSchema, planInput, previewInvite, validated } from "../services/oa/format.js";
+
+const askSchema = Joi.object({ question: Joi.string().trim().min(1).max(350).required() }).required();
 
 export function createOaPrepRouter({
   Plan = OaPlan, auth = verifyJWT, clock = () => new Date(), explain = explainToday, preview = previewInvite,
+  ask = askAboutPrep,
 } = {}) {
   const router = Router();
   router.use(auth);
@@ -41,10 +46,27 @@ export function createOaPrepRouter({
     res.status(201).json({ plan: publicPlan(plan, now) });
   }));
 
-  async function ownedPlan(req, mutate) {
+  function ownershipFilter(req) {
     if (!mongoose.isObjectIdOrHexString(req.params.planId)) throw new ApiError(404, "Prep plan not found.");
+    return { _id: req.params.planId, userId: req.user._id };
+  }
+
+  router.post("/plans/:planId/ask", asyncHandler(async (req, res) => {
+    const { question } = validated(askSchema, req.body);
+    const signal = AbortSignal.timeout(assistantTimeoutMs);
+    const plan = await Plan.findOne(ownershipFilter(req))
+      .select("date startTime zone dailyMinutes sections.section requestedMode tasks.id tasks.date tasks.kind tasks.section tasks.minutes tasks.resourceId tasks.resourceIds tasks.attempt")
+      .setOptions({ maxTimeMS: 4000, signal }).lean();
+    if (!plan) throw new ApiError(404, "Prep plan not found.");
+    const cleaned = redactProfile(question, req.user).trim();
+    if (!cleaned) throw new ApiError(400, "Enter a question about your OA prep.");
+    res.json(await ask({ plan, question: cleaned, now: clock(), signal }));
+  }));
+
+  async function ownedPlan(req, mutate) {
+    const filter = ownershipFilter(req);
     for (let retry = 0; retry < 4; retry++) {
-      const plan = await Plan.findOne({ _id: req.params.planId, userId: req.user._id });
+      const plan = await Plan.findOne(filter);
       if (!plan) throw new ApiError(404, "Prep plan not found.");
       const now = clock();
       const changed = await mutate(plan, now);

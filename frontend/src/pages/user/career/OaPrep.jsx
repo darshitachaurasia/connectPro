@@ -3,6 +3,7 @@ import { Alert, Button, Card, Checkbox, Input, InputNumber, Select, Spin } from 
 import { Navigate, useLocation } from "react-router-dom";
 import api from "../../../apiManager";
 import { getToken } from "../../../helper";
+import OaPrepAssistant from "./OaPrepAssistant";
 
 const labels = { coding: "Coding", aptitude: "Aptitude", fundamentals: "CS fundamentals" };
 const outcomes = { solved: "Solved", hint: "Needed a Hint", unsolved: "Couldn't Solve", skipped: "Skipped" };
@@ -80,6 +81,7 @@ function PlanView({ plan, save, busy }) {
         {!todayTasks.length && !plan.passed && <p>No practice tasks fit today’s remaining schedule.</p>}
         <div className="space-y-3">{todayTasks.map(render)}</div>
       </Card>
+      <OaPrepAssistant key={plan.id} planId={plan.id} />
       <Card title="Upcoming days">
         {upcoming.length ? upcoming.map(date => (
           <details key={date} className="mb-3 rounded-xl border border-app-border p-3">

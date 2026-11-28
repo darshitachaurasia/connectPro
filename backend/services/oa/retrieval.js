@@ -18,8 +18,8 @@ export function topicMatches(text, tags) {
   return tags.filter(tag => normalized.includes(` ${words(tag)} `)).length;
 }
 
-async function atlasSearch(query, filter) {
-  const queryVector = await embed(query, "query");
+async function atlasSearch(query, filter, signal) {
+  const queryVector = await embed(query, "query", signal);
   const results = await Resource.aggregate([
     { $vectorSearch: {
       index: indexName(), path: "embedding", queryVector, exact: true,
@@ -27,12 +27,12 @@ async function atlasSearch(query, filter) {
     } },
     { $project: { _id: 1, score: { $meta: "vectorSearchScore" } } },
     { $sort: { score: -1, _id: 1 } },
-  ]).option({ maxTimeMS: 5000 });
+  ]).option({ maxTimeMS: 5000, ...(signal && { signal }) });
   return results.map(row => row._id);
 }
 
 export async function retrieve({
-  section, topics = [], weakness = "", maxMinutes, difficulties, mode,
+  section, topics = [], weakness = "", maxMinutes, difficulties, mode, signal,
 }, vectorSearch = atlasSearch) {
   const eligible = catalog.filter(resource => resource.section === section &&
     difficulties.includes(resource.difficulty) && resource.minutes <= maxMinutes);
@@ -47,7 +47,7 @@ export async function retrieve({
     const ids = await vectorSearch([`Practice ${section}`, ...topics, clean].filter(Boolean).join(". "), {
       _id: { $in: eligible.map(resource => resource.id) },
       section, difficulty: { $in: difficulties }, minutes: { $lte: maxMinutes },
-    });
+    }, signal);
     const expected = new Set(eligible.map(resource => resource.id));
     const semantic = [...new Set(ids.filter(id => expected.has(id)))];
     if (semantic.length !== eligible.length) throw new Error("OA vector index returned incomplete coverage. Check index readiness and embedding backfill.");
@@ -57,6 +57,7 @@ export async function retrieve({
     });
     return { resources: [...tags].sort((a,b) => scores.get(b.id) - scores.get(a.id) || a.id.localeCompare(b.id)), mode: "hybrid" };
   } catch (error) {
+    signal?.throwIfAborted();
     const reason = error.message.startsWith("OA ") ? error.message : "OA Atlas search failed. Check connection, permissions and index definition.";
     if (process.env.NODE_ENV !== "production") console.warn(reason);
     return { resources: tags, mode: "tags", fallback: reason };

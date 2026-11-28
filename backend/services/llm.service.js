@@ -3,7 +3,11 @@ import dotenv from 'dotenv';
 dotenv.config();
 function nemotron(temperature, timeout, modelKwargs) {
   const apiKey = process.env.NVIDIA_API_KEY || process.env.LLM_API_KEY;
-  if (!apiKey) throw new Error("NVIDIA_API_KEY or LLM_API_KEY is missing in .env");
+  if (!apiKey) {
+    const error = new Error("NVIDIA_API_KEY or LLM_API_KEY is missing in .env");
+    error.code = "OA_NEMOTRON_KEY_MISSING";
+    throw error;
+  }
 
   return new ChatOpenAI({
     apiKey,
@@ -15,6 +19,13 @@ function nemotron(temperature, timeout, modelKwargs) {
     maxRetries: timeout ? 0 : undefined,
     configuration: { baseURL: "https://integrate.api.nvidia.com/v1" },
   });
+}
+
+export function createNemotronToolInvoker(tools) {
+  const bound = nemotron(0.15, 9000, {
+    chat_template_kwargs: { enable_thinking: true, reasoning_budget: 640 },
+  }).bindTools(tools, { tool_choice: "auto", parallel_tool_calls: false });
+  return (messages, options) => bound.invoke(messages, options);
 }
 
 export async function invokeNemotron(system, content) {

@@ -70,6 +70,12 @@ export function weakAttempts(plan) {
     ["hint", "unsolved"].includes(task.attempt.outcome));
 }
 
+export function availableStudyMinutes(plan, date, deadlineMinutes) {
+  const logged = plan.tasks.filter(task => task.attempt && (task.attempt.date || task.date) === date)
+    .reduce((total, task) => total + (task.attempt.actualMinutes ?? (task.attempt.outcome === "skipped" ? 0 : task.minutes)), 0);
+  return Math.max(0, Math.min(deadlineMinutes, plan.dailyMinutes - logged));
+}
+
 export function schedule(plan, ranked, now) {
   const { today, days } = studyDays(plan, now);
   const completed = attemptedTasks(plan);
@@ -102,9 +108,7 @@ export function schedule(plan, ranked, now) {
   }
 
   for (const [dayIndex, day] of days.entries()) {
-    const logged = completed.filter(task => (task.attempt.date || task.date) === day.date)
-      .reduce((total, task) => total + (task.attempt.actualMinutes ?? (task.attempt.outcome === "skipped" ? 0 : task.minutes)), 0);
-    let budget = Math.max(0, Math.min(day.minutes, plan.dailyMinutes - logged));
+    let budget = availableStudyMinutes(plan, day.date, day.minutes);
     if (day.date === mockDate && budget >= 45) {
       const selection = [];
       let mockMinutes = 0;

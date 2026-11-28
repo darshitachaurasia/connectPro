@@ -72,3 +72,29 @@ All 12 cases used the requested modes, with zero fallbacks.
 | processes | networks, oop, os | os, oop, networks |
 
 An assessment date without a start time includes that local day. An explicit start time caps that day’s practice by the minutes before the assessment. For an ambiguous clock time on a daylight-saving transition, the scheduler uses the earlier occurrence. A skipped task stays in the log, and an outcome submission for the same task returns the saved result. Plans, tasks and outcomes share one owner-scoped MongoDB document with optimistic concurrency for updates.
+
+### Ask about my prep
+
+Run the backend with `npm start` and the frontend with `npm run dev` in their respective directories. Sign in at `http://localhost:5173/oa-prep`, open a saved plan, and use **Ask about my prep** below **Today’s Plan**. The two question buttons submit immediately. Direct catalog questions also work with a new plan that has no attempts.
+
+The assistant uses the existing server-side `NVIDIA_API_KEY` or `LLM_API_KEY` for native Nemotron function calls. It can read recent saved outcomes and today’s schedule or search the catalog using the selected plan’s retrieval mode. Asking leaves the plan and its history unchanged. The server writes factual answers from the tool evidence and resolves links against the catalog. The request allows three tool calls and a 20-second deadline. Keep verbose LangChain and LangSmith tracing disabled for this endpoint to keep question text and tool payloads out of diagnostic logs. [Nemotron function calling support](https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b)
+
+From `backend`, run:
+
+```sh
+npm run oa:test
+npm run oa:assistant:evaluate
+npm run oa:assistant:evaluate -- --tags
+npm run oa:assistant:evaluate -- --demo
+```
+
+`oa:test` runs the planner regressions and deterministic assistant tests with simulated model responses. The evaluation commands call the live model with fixed synthetic plans. The default uses the Atlas catalog and reports any tag fallbacks. `--tags` uses the real bundled catalog without an Atlas connection and still requires NVIDIA credentials. The evaluator prints the expected and actual tool sequences, required facts, forbidden claims, canonical resource links and separate pass counts for each metric.
+
+For the interview demo, `--demo` runs two live questions:
+
+1. **What did I struggle with last time?** Call `get_plan_progress` once. The fixture records **Needed a Hint** on **Two Sum**.
+2. **What should I practise today?** Call `get_plan_progress` first. The fixture has a prefix-sums difficulty, 15 minutes available, and no task scheduled today. The model then calls `search_practice_resources` and selects **Find Pivot Index**, a 15-minute prefix-sums exercise.
+
+The catalog’s SQL joins exercise is estimated at 20 minutes. The 15-minute SQL joins fixture expects an explicit no-match answer, and the 20-minute fixture expects the SQLBolt link.
+
+In the verified live NVIDIA and Atlas run, tool selection passed **8/8**, saved-outcome accuracy **3/3**, resource grounding **3/3**, missing-evidence handling **3/3**, and overall answer facts **8/8**, with zero retrieval fallbacks. An earlier run returned the right scheduled exercise but unnecessarily searched the catalog after reading progress. That case passed answer accuracy and failed tool selection.
