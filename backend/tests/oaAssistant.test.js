@@ -127,6 +127,19 @@ test("the loop rejects ungrounded links, parallel calls, excess calls and times 
   }
 });
 
+test("transient NVIDIA failures retry once and credentials errors omit provider details", async () => {
+  const params = { plan, now, question: "What did I struggle with last time?" };
+  const failure = status => () => { throw Object.assign(new Error("private provider details"), { status }); };
+  const recovered = await askAboutPrep(params, {
+    createInvoker: simulate(failure(503), call(progress, {}), final("history")),
+  });
+  assert.match(recovered.answer, /Needed a Hint/);
+  await assert.rejects(askAboutPrep(params, { createInvoker: simulate(failure(403)) }), error =>
+    error.statusCode === 503 && /HTTP 403/.test(error.message) && !error.message.includes("private"));
+  await assert.rejects(askAboutPrep(params, { createInvoker: simulate(failure(429), failure(429)) }),
+    { statusCode: 503, message: /rate limiting/ });
+});
+
 test("the question endpoint checks JWT ownership and reads the snapshot without saving or replanning", async t => {
   const owner = new mongoose.Types.ObjectId();
   const other = new mongoose.Types.ObjectId();

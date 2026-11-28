@@ -1,4 +1,5 @@
 import Joi from "joi";
+import { setTimeout as delay } from "node:timers/promises";
 import { ToolMessage } from "langchain";
 import ApiError from "../../utils/http/ApiError.js";
 import { createNemotronToolInvoker } from "../llm.service.js";
@@ -177,9 +178,35 @@ export async function askAboutPrep({ plan, question, now, signal = AbortSignal.t
     const messages = [{ role: "system", content: systemPrompt }, { role: "user", content: question }];
     const evidence = { progress: null, searches: [] };
     const callIds = new Set();
+    let retryAvailable = true;
+    async function invokeTurn() {
+      for (;;) {
+        try {
+          return await invoke(messages, { signal });
+        } catch (error) {
+          signal.throwIfAborted();
+          const status = Number(error.status ?? error.response?.status);
+          const timeout = ["APIConnectionTimeoutError", "TimeoutError"].includes(error.name);
+          const transient = timeout || error.name === "APIConnectionError" || status === 408 ||
+            status === 429 || (status >= 500 && status < 600);
+          if (transient && retryAvailable) {
+            retryAvailable = false;
+            await delay(350, undefined, { signal });
+            continue;
+          }
+          if (status === 401 || status === 403) {
+            throw new ApiError(503, `NVIDIA rejected the server credential or model access (HTTP ${status}). Check the backend’s NVIDIA API key and model permissions.`);
+          }
+          if (status === 429) throw new ApiError(503, "NVIDIA is rate limiting the prep assistant. Try again shortly.");
+          if (timeout || status === 408) throw new ApiError(504, "NVIDIA took too long to answer. Try again.");
+          const detail = Number.isInteger(status) && status >= 400 && status < 600 ? ` (HTTP ${status})` : "";
+          throw new ApiError(502, `NVIDIA could not complete the prep assistant request${detail}.`);
+        }
+      }
+    }
     for (let turn = 0; turn <= maxToolCalls; turn++) {
       signal.throwIfAborted();
-      const response = await invoke(messages, { signal });
+      const response = await invokeTurn();
       signal.throwIfAborted();
       const calls = response.tool_calls || [];
       if (response.invalid_tool_calls?.length || calls.length > 1) {
@@ -220,7 +247,7 @@ export async function askAboutPrep({ plan, question, now, signal = AbortSignal.t
     if (signal.aborted) throw new ApiError(504, "The prep assistant timed out. Try again.");
     if (error instanceof ApiError) throw error;
     if (error.code === "OA_NEMOTRON_KEY_MISSING") throw new ApiError(503, "The prep assistant requires a configured NVIDIA API key.");
-    throw new ApiError(502, "The prep assistant could not complete a tool-enabled request with NVIDIA.");
+    throw new ApiError(500, "The prep assistant could not process this request.");
   } finally {
     signal.removeEventListener("abort", abort);
   }
